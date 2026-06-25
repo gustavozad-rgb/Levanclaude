@@ -1,0 +1,82 @@
+# Scraper sources configuration
+# Add, modify, or remove sources here
+
+sources:
+  - id: "caixa_federal"
+    name: "Caixa Econômica Federal"
+    base_url: "https://www.caixa.gov.br/leiloes"
+    type: "banco"
+    priority: 1
+    enabled: true
+    scrape_interval_hours: 24
+    adapter: "BancoAdapter"
+    use_selenium: false
+    config:
+      list_page: "/leiloes"
+      pagination_selector: "a.next-page"
+      selectors:
+        list_container: "div.auction-item"
+        title: "h3.auction-title"
+        price: "span.price-text"
+        date: "span.auction-date"
+        link: "a.auction-link"
+
+  - id: "leiloeiro_generico_sp"
+    name: "Leiloeiro Genérico - São Paulo"
+    base_url: "https://example-leiloeiro.com.br"
+    type: "leiloeiro"
+    priority: 2
+    enabled: false
+    scrape_interval_hours: 12
+    adapter: "LeiloeiroAdapter"
+    use_selenium: false
+    config:
+      list_page: "/auctions"
+      selectors:
+        list_container: "tr.auction-row"
+        title: "td.auction-title"
+        price: "td.starting-price"
+        date: "td.auction-date"
+        status: "td.status"
+        location: "td.location"
+        link: "a.detail-link"
+
+  - id: "judicial_sample"
+    name: "Vara Judicial - Exemplo"
+    base_url: "https://example-judicial.com.br"
+    type: "judicial"
+    priority: 3
+    enabled: false
+    scrape_interval_hours: 48
+    adapter: "JudicialAdapter"
+    use_selenium: true
+    config:
+      list_page: "/leiloes"
+      javascript_required: true
+      wait_for_selector: "div.auction-list"
+      selectors:
+        list_container: "div.processo-item"
+        title: "h3.processo-titulo"
+        price: "span.valor-inicial"
+        date: "span.data-leilao"
+        process_number: "span.numero-processo"
+        link: "a.detail"
+
+# Template for adding new sources:
+# - id: "unique_id"
+#   name: "Display Name"
+#   base_url: "https://..."
+#   type: "leiloeiro|banco|credor|judicial"
+#   priority: 1  # 1 = highest priority
+#   enabled: true
+#   scrape_interval_hours: 24
+#   adapter: "LeiloeiroAdapter|BancoAdapter|etc"
+#   use_selenium: false
+#   config:
+#     list_page: "/path/to/auctions"
+#     selectors:
+#       list_container: "css_selector"
+#       title: "css_selector"
+#       price: "css_selector"
+#       date: "css_selector"
+#       link: "css_selector"
