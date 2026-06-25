@@ -1,0 +1,85 @@
+[tool.poetry]
+name = "real-estate-auction-scraper"
+version = "0.1.0"
+description = "Tool to scrape and track real estate auction opportunities (judicial and extrajudicial)"
+authors = ["Gustavo <gustavozad@gmail.com>"]
+readme = "README.md"
+packages = [{ include = "app", from = "src" }]
+
+[tool.poetry.dependencies]
+python = "^3.11"
+
+# Web Framework
+fastapi = "^0.104.1"
+uvicorn = { version = "^0.24.0", extras = ["standard"] }
+pydantic = "^2.5.0"
+pydantic-settings = "^2.1.0"
+
+# Database
+sqlalchemy = "^2.0.23"
+psycopg = { version = "^3.1.13", extras = ["binary"] }
+alembic = "^1.12.1"
+sqlalchemy-utils = "^0.41.1"
+
+# Cache & Queue
+redis = "^5.0.1"
+celery = "^5.3.4"
+apscheduler = "^3.10.4"
+
+# Web Scraping
+httpx = "^0.25.2"
+beautifulsoup4 = "^4.12.2"
+selenium = "^4.15.2"
+lxml = "^4.9.3"
+PyPDF2 = "^4.0.1"
+
+# Search
+elasticsearch = "^8.10.1"
+
+# Data Processing
+pydantic-extra-types = "^2.3.0"
+python-multipart = "^0.0.6"
+python-dateutil = "^2.8.2"
+python-slugify = "^8.0.1"
+
+# Monitoring
+prometheus-client = "^0.19.0"
+python-json-logger = "^2.0.7"
+
+# Utilities
+python-dotenv = "^1.0.0"
+click = "^8.1.7"
+loguru = "^0.7.2"
+
+[tool.poetry.dev-dependencies]
+pytest = "^7.4.3"
+pytest-asyncio = "^0.21.1"
+pytest-cov = "^4.1.0"
+black = "^23.12.0"
+flake8 = "^6.1.0"
+isort = "^5.13.2"
+mypy = "^1.7.1"
+pre-commit = "^3.5.0"
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+
+[tool.isort]
+profile = "black"
+line_length = 100
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+asyncio_mode = "auto"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
