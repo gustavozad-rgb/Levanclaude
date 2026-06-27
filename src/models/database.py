@@ -18,7 +18,7 @@ from sqlalchemy.dialects.postgresql import UUID, JSONB
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import relationship
 
-from src.models.enums import AuctionStatus, AuctionType, PropertyType, ScraperRunStatus
+from src.models.enums import AuctionStatus, AuctionType, PropertyType, ScraperRunStatus, MovementType, Responsible
 
 Base = declarative_base()
 
@@ -177,3 +177,21 @@ class UserWatchlist(Base):
     auction_id = Column(UUID(as_uuid=True), ForeignKey("auctions.id"), nullable=False)
     alert_rules = Column(JSONB, nullable=True)
     created_at = Column(DateTime, default=datetime.utcnow)
+
+
+class FinancialMovement(Base):
+    """Financial movement record."""
+    __tablename__ = "financial_movements"
+
+    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    date = Column(DateTime, nullable=False)
+    asset = Column(String(255), nullable=False)  # Property/location (e.g., "CAMPO GRANDE", "DOURADOS")
+    movement_type = Column(Enum(MovementType), nullable=False)
+    description = Column(String(512), nullable=False)
+    responsible = Column(Enum(Responsible), nullable=False)
+    value = Column(Float, nullable=False)
+    balance = Column(Float, nullable=False)  # Running balance
+    notes = Column(Text, nullable=True)
+    extra_data = Column(JSONB, nullable=True)
+    created_at = Column(DateTime, default=datetime.utcnow)
+    updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)

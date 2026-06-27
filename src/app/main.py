@@ -3,7 +3,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from src.app.config import get_settings
-from src.api.v1 import auctions, scraping
+from src.api.v1 import auctions, scraping, financial
 
 settings = get_settings()
 
@@ -44,6 +44,7 @@ def create_app() -> FastAPI:
             "endpoints": {
                 "auctions": f"{settings.api_prefix}/auctions",
                 "scraping": f"{settings.api_prefix}/scraping",
+                "financial": f"{settings.api_prefix}/financial",
             },
         }
 
@@ -54,6 +55,10 @@ def create_app() -> FastAPI:
     )
     app.include_router(
         scraping.router,
+        prefix=settings.api_prefix,
+    )
+    app.include_router(
+        financial.router,
         prefix=settings.api_prefix,
     )
 

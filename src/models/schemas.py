@@ -5,7 +5,7 @@ from uuid import UUID
 
 from pydantic import BaseModel, Field
 
-from src.models.enums import AuctionStatus, AuctionType, PropertyType
+from src.models.enums import AuctionStatus, AuctionType, PropertyType, MovementType, Responsible
 
 
 class PropertySchema(BaseModel):
@@ -96,6 +96,66 @@ class WatchlistCreateSchema(BaseModel):
     """Create watchlist item schema."""
     auction_id: UUID
     alert_rules: Optional[dict[str, Any]] = None
+
+
+class FinancialMovementCreateSchema(BaseModel):
+    """Create financial movement schema."""
+    date: datetime
+    asset: str
+    movement_type: MovementType
+    description: str
+    responsible: Responsible
+    value: float
+    notes: Optional[str] = None
+    extra_data: Optional[dict[str, Any]] = None
+
+
+class FinancialMovementUpdateSchema(BaseModel):
+    """Update financial movement schema."""
+    date: Optional[datetime] = None
+    asset: Optional[str] = None
+    movement_type: Optional[MovementType] = None
+    description: Optional[str] = None
+    responsible: Optional[Responsible] = None
+    value: Optional[float] = None
+    notes: Optional[str] = None
+    extra_data: Optional[dict[str, Any]] = None
+
+
+class FinancialMovementSchema(BaseModel):
+    """Financial movement response schema."""
+    id: UUID
+    date: datetime
+    asset: str
+    movement_type: MovementType
+    description: str
+    responsible: Responsible
+    value: float
+    balance: float
+    notes: Optional[str] = None
+    extra_data: Optional[dict[str, Any]] = None
+    created_at: datetime
+    updated_at: datetime
+
+    class Config:
+        from_attributes = True
+
+
+class FinancialMovementListSchema(BaseModel):
+    """Financial movement list response schema."""
+    data: list[FinancialMovementSchema]
+    total: int
+    page: int
+    per_page: int
+
+
+class FinancialSummarySchema(BaseModel):
+    """Financial summary schema."""
+    total_aporte: float
+    total_pagamento_cliente: float
+    total_pagamento_levan: float
+    current_balance: float
+    movements_count: int
 
 
 class WatchlistSchema(BaseModel):

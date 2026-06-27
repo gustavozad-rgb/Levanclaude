@@ -39,3 +39,16 @@ class ScraperRunStatus(str, Enum):
     PARTIAL_SUCCESS = "partial_success"
     FAILED = "failed"
     CANCELLED = "cancelled"
+
+
+class MovementType(str, Enum):
+    """Financial movement type enumeration."""
+    APORTE = "aporte"  # Capital contribution
+    PAGAMENTO_CLIENTE = "pagamento_cliente"  # Payment to client
+    PAGAMENTO_LEVAN = "pagamento_levan"  # Payment to Levan
+
+
+class Responsible(str, Enum):
+    """Responsible party enumeration."""
+    THALES = "thales"
+    EMPRESA = "empresa"
