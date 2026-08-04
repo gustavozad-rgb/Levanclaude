@@ -12,6 +12,7 @@ from sqlalchemy import (
     Integer,
     String,
     Text,
+    UniqueConstraint,
     func,
 )
 from sqlalchemy.dialects.postgresql import UUID, JSONB
@@ -85,8 +86,7 @@ class Auction(Base):
     versions = relationship("AuctionVersion", back_populates="auction", cascade="all, delete-orphan")
 
     __table_args__ = (
-        # Unique constraint on source + external_id to prevent duplicates from same source
-        ("unique_idx_source_external_id", "source_id", "external_id"),
+        UniqueConstraint("source_id", "external_id", name="unique_idx_source_external_id"),
     )
 
 
