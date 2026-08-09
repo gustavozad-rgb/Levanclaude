@@ -16,9 +16,26 @@ from src.utils.logger import logger
 
 settings = get_settings()
 
-# Create database engine for tasks
-engine = create_engine(settings.database_url)
-SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
+# Create database engine for tasks (lazy loading)
+_engine = None
+_SessionLocal = None
+
+
+def get_db_engine():
+    """Get or create database engine for tasks."""
+    global _engine
+    if _engine is None:
+        _engine = create_engine(settings.database_url)
+    return _engine
+
+
+def get_session_local():
+    """Get or create session factory for tasks."""
+    global _SessionLocal
+    if _SessionLocal is None:
+        engine = get_db_engine()
+        _SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
+    return _SessionLocal
 
 
 @celery_app.task(bind=True, name="scraper.scrape_source")
@@ -31,6 +48,7 @@ def scrape_source(self, source_id: str) -> dict:
     Returns:
         Scraping statistics
     """
+    SessionLocal = get_session_local()
     session = SessionLocal()
     scraper_run = None
 
